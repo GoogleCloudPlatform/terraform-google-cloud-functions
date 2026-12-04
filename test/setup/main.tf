@@ -57,3 +57,21 @@ module "project" {
     "servicenetworking.googleapis.com"
   ]
 }
+
+resource "google_project_service_identity" "eventarc_sa" {
+  provider   = google-beta
+  project    = module.project.project_id
+  service    = "eventarc.googleapis.com"
+  depends_on = [module.project]
+}
+
+resource "google_project_iam_member" "eventarc_service_agent" {
+  project = module.project.project_id
+  role    = "roles/eventarc.serviceAgent"
+  member  = "serviceAccount:${google_project_service_identity.eventarc_sa.email}"
+}
+
+resource "time_sleep" "wait_for_eventarc_sa" {
+  create_duration = "60s"
+  depends_on      = [google_project_iam_member.eventarc_service_agent]
+}
