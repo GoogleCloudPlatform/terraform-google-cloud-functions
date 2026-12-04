@@ -23,7 +23,7 @@ resource "google_project_service_identity" "compute_identity_sa" {
 
 module "compute_service_account" {
   source     = "terraform-google-modules/service-accounts/google"
-  version    = "~> 4.0"
+  version    = "~> 5.1"
   project_id = module.secure_harness.serverless_project_ids[0]
   names      = ["sa-compute-instance"]
 }
@@ -84,7 +84,7 @@ resource "google_compute_instance" "internal_server" {
 
 module "internal_server_firewall_rule" {
   source  = "terraform-google-modules/network/google//modules/firewall-rules"
-  version = "~> 18.0"
+  version = "~> 18.3"
 
   project_id   = module.secure_harness.network_project_id[0]
   network_name = module.secure_harness.service_vpc[0].network.name
