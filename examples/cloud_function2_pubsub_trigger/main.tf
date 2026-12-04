@@ -35,6 +35,25 @@ module "pubsub" {
   project_id = var.project_id
 }
 
+resource "google_service_account" "build_service_account" {
+  project                      = var.project_id
+  account_id                   = "pubsub-trigger-builder"
+  description                  = "Service account to be used for building the container."
+  create_ignore_already_exists = true
+}
+
+resource "google_project_iam_member" "build_service_account" {
+  project = var.project_id
+  for_each = toset([
+    "roles/logging.logWriter",
+    "roles/storage.objectViewer",
+    "roles/artifactregistry.writer",
+    "roles/serviceusage.serviceUsageConsumer"
+  ])
+  role   = each.key
+  member = "serviceAccount:${google_service_account.build_service_account.email}"
+}
+
 module "cloud_functions2" {
   source  = "GoogleCloudPlatform/cloud-functions/google"
   version = "~> 0.9"
@@ -44,6 +63,9 @@ module "cloud_functions2" {
   location      = var.location
   runtime       = "python310"
   entrypoint    = "hello_http"
+
+  build_service_account = google_service_account.build_service_account.account_id
+
   storage_source = {
     bucket     = google_storage_bucket.bucket.name
     object     = google_storage_bucket_object.function-source.name
