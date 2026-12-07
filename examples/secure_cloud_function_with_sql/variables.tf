@@ -20,7 +20,7 @@ variable "billing_account" {
 }
 
 variable "terraform_service_account" {
-  description = "The e-mail of the service account who will impersionate when creating infrastructure."
+  description = "The e-mail of the service account who will impersonate when creating infrastructure."
   type        = string
 }
 

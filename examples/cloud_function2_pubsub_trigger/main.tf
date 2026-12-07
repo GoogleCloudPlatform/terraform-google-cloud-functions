@@ -64,7 +64,7 @@ module "cloud_functions2" {
   runtime       = "python310"
   entrypoint    = "hello_http"
 
-  build_service_account = google_service_account.build_service_account.account_id
+  build_service_account = google_service_account.build_service_account.id
 
   storage_source = {
     bucket     = google_storage_bucket.bucket.name
@@ -79,4 +79,9 @@ module "cloud_functions2" {
     retry_policy          = "RETRY_POLICY_RETRY"
     event_filters         = null
   }
+
+  depends_on = [
+    google_project_iam_member.build_service_account,
+    module.pubsub
+  ]
 }
