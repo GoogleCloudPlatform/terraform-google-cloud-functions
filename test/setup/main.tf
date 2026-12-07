@@ -33,6 +33,7 @@ module "project" {
   folder_id               = google_folder.ci-iam-folder.id
   billing_account         = var.billing_account
   default_service_account = "keep"
+  auto_create_network     = true
   deletion_policy         = "DELETE"
 
   activate_apis = [
