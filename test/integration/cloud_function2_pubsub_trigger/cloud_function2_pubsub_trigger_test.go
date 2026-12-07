@@ -34,6 +34,9 @@ var (
 
 		// Granting IAM Roles is eventually consistent.
 		".*Error 403.*Permission.*denied on resource.*": "Permission denied on resource.",
+
+		// Cloud Function permission error propagation for Service Usage
+		".*Error 403:.*Validation failed for trigger.*Caller does not have required permission.*": "Permission denied on resource.",
 	}
 )
 
