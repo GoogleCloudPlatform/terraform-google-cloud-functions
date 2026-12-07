@@ -68,3 +68,9 @@ variable "ingress_policies" {
   }))
   default = []
 }
+
+variable "internal_server_boot_disk_image" {
+  description = "Compute engine image to be used for the boot disk of the internal server."
+  type        = string
+  default     = "debian-cloud/debian-13"
+}
