@@ -17,7 +17,7 @@
 
 module "cloud_serverless_network" {
   source  = "GoogleCloudPlatform/cloud-run/google//modules/secure-serverless-net"
-  version = "~> 0.35"
+  version = ">= 0.35.1, < 1.0"
 
   connector_name            = var.connector_name
   subnet_name               = var.subnet_name
