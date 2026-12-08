@@ -47,6 +47,9 @@ var (
 		".*Error 403.*Request is prohibited by organization's policy.*vpcServiceControlsUniqueIdentifier.*":    "Request is prohibited by organization's policy.",
 		".*Error code 7.*Request is prohibited by organization's policy.*vpcServiceControlsUniqueIdentifier.*": "Request is prohibited by organization's policy.",
 
+		// Optimist concurrent lock for policy updates.
+		".*Error 400: The eTag provided.*does not match the eTag of the current version of the Access Policy.*": "cuncirente update o perimeter",
+
 		// Google Storage Service Agent propagation issue.
 		".*Error 400.*Service account service-.*@gs-project-accounts.iam.gserviceaccount.com does not exist.*": "Google Storage Service Agent propagation issue",
 	}

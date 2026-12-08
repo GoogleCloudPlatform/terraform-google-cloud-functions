@@ -41,12 +41,15 @@ var (
 		// Granting IAM Roles is eventually consistent.
 		".*Error 403.*Permission.*denied on resource.*": "Permission denied on resource.",
 
+		// Error 403: Compute Engine API has not been used in project {} before or it is disabled.
+		".*Error 403.*Compute Engine API has not been used in project.*": "Compute Engine API not enabled",
+
 		// Editing VPC Service Controls is eventually consistent.
 		".*Error 403.*Request is prohibited by organization's policy.*vpcServiceControlsUniqueIdentifier.*":    "Request is prohibited by organization's policy.",
 		".*Error code 7.*Request is prohibited by organization's policy.*vpcServiceControlsUniqueIdentifier.*": "Request is prohibited by organization's policy.",
 
-		// Error 403: Compute Engine API has not been used in project {} before or it is disabled.
-		".*Error 403.*Compute Engine API has not been used in project.*": "Compute Engine API not enabled",
+		// Optimist concurrent lock for policy updates.
+		".*Error 400: The eTag provided.*does not match the eTag of the current version of the Access Policy.*": "cuncirente update o perimeter",
 
 		// Google Storage Service Agent propagation issue.
 		".*Error 400.*Service account service-.*@gs-project-accounts.iam.gserviceaccount.com does not exist.*": "Google Storage Service Agent propagation issue",
