@@ -8,6 +8,20 @@ and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This changelog is generated automatically based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
+## [0.10.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/compare/v0.9.0...v0.10.0) (2026-12-09)
+
+
+### Features
+
+* **deps:** Update module dependencies to Terraform Google Provider v8 ([#257](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/issues/257)) ([772e673](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/commit/772e673879102001e9b53fd2cdbecc458dfff451))
+* **deps:** Update Terraform Google Provider to &lt; 9 ([#259](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/issues/259)) ([ac70409](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/commit/ac70409ff27cafd44eb8d0b6183bff407692ed5f))
+
+
+### Bug Fixes
+
+* populate null defaultValue in cloud-functions blueprint metadata ([#241](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/issues/241)) ([8c8a26d](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/commit/8c8a26d37c27008fdbf6c89705409ae7dc2cfa28))
+* resolve integration test failures across Eventarc, secure harness, retries, and Debian image ([#258](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/issues/258)) ([9877db0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/commit/9877db06de38a45384e60733a8de7556c1586998))
+
 ## [0.9.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/compare/v0.8.0...v0.9.0) (2026-04-27)
 
 

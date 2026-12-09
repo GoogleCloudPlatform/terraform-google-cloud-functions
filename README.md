@@ -26,7 +26,7 @@ Basic usage of this module is as follows:
 ```hcl
 module "cloud_functions2" {
   source  = "GoogleCloudPlatform/cloud-functions/google"
-  version = "~> 0.9"
+  version = "~> 0.10"
 
   # Required variables
   function_name      = "<FUNCTION_NAME>"
