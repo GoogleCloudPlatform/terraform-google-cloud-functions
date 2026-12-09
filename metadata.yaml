@@ -271,6 +271,6 @@ spec:
       - servicenetworking.googleapis.com
     providerVersions:
       - source: hashicorp/google
-        version: ">= 4.48, < 8"
+        version: ">= 4.48, < 9"
       - source: hashicorp/google-beta
-        version: ">= 4.48, < 8"
+        version: ">= 4.48, < 9"

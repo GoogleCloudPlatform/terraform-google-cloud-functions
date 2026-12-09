@@ -128,6 +128,7 @@ resource "google_network_services_gateway" "secure_web_proxy" {
   depends_on = [
     google_compute_subnetwork.swp_subnetwork_proxy,
     google_service_networking_connection.private_service_connect,
+    time_sleep.wait_network_config_propagation,
     google_network_security_gateway_security_policy_rule.swp_security_policy_rule
   ]
 }

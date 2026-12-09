@@ -52,6 +52,9 @@ var (
 
 		// Concurrent Access Policy updates across CI runs can cause eTag mismatches.
 		".*Error 400.*does not match the eTag of the current version of the Access Policy.*": "Concurrent Access Policy eTag mismatch.",
+
+		// Transient Network Services backend error while creating Secure Web Proxy Gateway.
+		".*Error waiting to create Gateway.*Error code 13.*": "Transient Secure Web Proxy Gateway creation internal error.",
 	}
 )
 
