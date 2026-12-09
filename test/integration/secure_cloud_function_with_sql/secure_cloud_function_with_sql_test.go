@@ -39,6 +39,7 @@ var (
 
 		// Granting IAM Roles is eventually consistent.
 		".*Error 403.*Permission.*denied on resource.*": "Permission denied on resource.",
+		".*Error 403.*lacks IAM permission.*":           "IAM permission propagation delay.",
 
 		// Error 403: Compute Engine API has not been used in project {} before or it is disabled.
 		".*Error 403.*Compute Engine API has not been used in project.*": "Compute Engine API not enabled",
