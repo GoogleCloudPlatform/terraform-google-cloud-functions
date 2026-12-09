@@ -37,12 +37,15 @@ var (
 
 		// Cloud Function permission error propagation for Service Usage
 		".*Error 403:.*Validation failed for trigger.*Caller does not have required permission.*": "Permission denied on resource.",
+
+		// Bucket creation race condition
+		".*Error 409: Could not create bucket gcf-v2-sources-.*": "Concurrent GCF v2 staging bucket creation race",
 	}
 )
 
 func TestGCF2PubSubTrigger(t *testing.T) {
 	pubsub_triggerT := tft.NewTFBlueprintTest(t,
-		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 5, 1*time.Minute),
+		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 5, 30*time.Second),
 	)
 
 	pubsub_triggerT.DefineVerify(func(assert *assert.Assertions) {

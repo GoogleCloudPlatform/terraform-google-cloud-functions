@@ -36,7 +36,7 @@ resource "random_id" "random_folder_suffix" {
 
 module "secure_harness" {
   source  = "GoogleCloudPlatform/cloud-run/google//modules/secure-serverless-harness"
-  version = ">= 0.35.1, < 1.0"
+  version = "~> 0.36"
 
   billing_account                             = var.billing_account
   security_project_name                       = "prj-scf-sec-sql"
@@ -64,6 +64,7 @@ module "secure_harness" {
   time_to_wait_vpc_sc_propagation             = "300s"
   project_deletion_policy                     = "DELETE"
   folder_deletion_protection                  = false
+  auto_create_network                         = true
 
   network_project_extra_apis = ["compute.googleapis.com", "networksecurity.googleapis.com"]
 
