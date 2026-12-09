@@ -46,17 +46,21 @@ var (
 		".*Error 403.*Request is prohibited by organization's policy.*vpcServiceControlsUniqueIdentifier.*":    "Request is prohibited by organization's policy.",
 		".*Error code 7.*Request is prohibited by organization's policy.*vpcServiceControlsUniqueIdentifier.*": "Request is prohibited by organization's policy.",
 
-		// Google Storage Service Agent propagation issue.
-		".*Error 400.*Service account service-.*@gs-project-accounts.iam.gserviceaccount.com does not exist.*": "Google Storage Service Agent propagation issue",
+		// Google-managed Service Agent propagation issue.
+		".*Error 400.*Service account service-.*does not exist.*": "Google-managed Service Agent propagation issue.",
 
-		// Compute Engine API enablement is eventually consistent during default network deletion.
-		".*Error 403.*Compute Engine API has not been used in project.*": "Compute Engine API enablement propagation delay.",
+		// API enablement is eventually consistent on newly created projects.
+		".*Error 403.*API has not been used in project.*": "API enablement propagation delay.",
 
 		// Concurrent Access Policy updates across CI runs can cause eTag mismatches.
 		".*Error 400.*does not match the eTag of the current version of the Access Policy.*": "Concurrent Access Policy eTag mismatch.",
 
 		// Transient Network Services backend error while creating Secure Web Proxy Gateway.
 		".*Error waiting to create Gateway.*Error code 13.*": "Transient Secure Web Proxy Gateway creation internal error.",
+
+		// Transient backend unavailability errors.
+		".*Error 503.*":     "Transient 503 Service Unavailable error.",
+		".*Error code 14.*": "Transient gRPC UNAVAILABLE error.",
 	}
 )
 
