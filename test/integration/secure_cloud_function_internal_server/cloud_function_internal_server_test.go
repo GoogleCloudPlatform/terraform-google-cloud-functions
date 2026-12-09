@@ -111,7 +111,7 @@ func TestCFInternalServer(t *testing.T) {
 
 	cft := tft.NewTFBlueprintTest(t,
 		tft.WithVars(vars),
-		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 5, 1*time.Minute),
+		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 10, 30*time.Second),
 	)
 
 	cft.DefineVerify(func(assert *assert.Assertions) {

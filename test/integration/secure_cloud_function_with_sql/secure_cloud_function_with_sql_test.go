@@ -98,7 +98,7 @@ func TestGCF2CloudSQL(t *testing.T) {
 
 	cf2SQL := tft.NewTFBlueprintTest(t,
 		tft.WithVars(vars),
-		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 5, 1*time.Minute),
+		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 10, 30*time.Second),
 	)
 
 	cf2SQL.DefineVerify(func(assert *assert.Assertions) {

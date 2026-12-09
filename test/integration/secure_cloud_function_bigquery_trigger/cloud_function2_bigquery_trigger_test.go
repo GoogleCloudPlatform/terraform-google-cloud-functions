@@ -235,7 +235,7 @@ func TestGCF2BigqueryTrigger(t *testing.T) {
 
 	bqt := tft.NewTFBlueprintTest(t,
 		tft.WithVars(vars),
-		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 5, 1*time.Minute),
+		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 10, 30*time.Second),
 	)
 
 	bqt.DefineVerify(func(assert *assert.Assertions) {
