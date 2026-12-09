@@ -20,7 +20,7 @@ variable "billing_account" {
 }
 
 variable "terraform_service_account" {
-  description = "The e-mail of the service account who will impersionate when creating infrastructure."
+  description = "The e-mail of the service account who will impersonate when creating infrastructure."
   type        = string
 }
 
@@ -67,4 +67,10 @@ variable "ingress_policies" {
     to   = any
   }))
   default = []
+}
+
+variable "internal_server_boot_disk_image" {
+  description = "Compute engine image to be used for the boot disk of the internal server."
+  type        = string
+  default     = "debian-cloud/debian-13"
 }

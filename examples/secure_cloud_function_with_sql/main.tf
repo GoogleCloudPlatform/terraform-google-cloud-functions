@@ -83,7 +83,7 @@ module "secure_harness" {
 
 module "cloudfunction_source_bucket" {
   source  = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
-  version = "~> 12.3"
+  version = "~> 12.4"
 
   project_id    = module.secure_harness.serverless_project_ids[0]
   name          = "bkt-${local.location}-${module.secure_harness.serverless_project_numbers[module.secure_harness.serverless_project_ids[0]]}-cfv2-zip-files"
@@ -102,7 +102,7 @@ module "cloudfunction_source_bucket" {
 
 module "cloud_sql_temp_bucket" {
   source  = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
-  version = "~> 12.3"
+  version = "~> 12.4"
 
   project_id    = module.secure_harness.serverless_project_ids[1]
   name          = "bkt-${local.location}-${module.secure_harness.serverless_project_numbers[module.secure_harness.serverless_project_ids[1]]}-temp-files"
@@ -164,7 +164,7 @@ resource "time_sleep" "wait_service_identity_propagation" {
 
 module "kms_keys" {
   source  = "terraform-google-modules/kms/google"
-  version = "~> 4.0"
+  version = "~> 4.2"
 
   project_id         = module.secure_harness.security_project_id
   location           = local.location
@@ -233,7 +233,7 @@ resource "time_sleep" "wait_upload_certificate" {
 
 module "secure_web_proxy" {
   source  = "GoogleCloudPlatform/cloud-functions/google//modules/secure-web-proxy"
-  version = "~> 0.6"
+  version = "~> 0.9"
 
   project_id          = module.secure_harness.network_project_id[0]
   region              = local.region
@@ -275,7 +275,7 @@ module "secure_web_proxy" {
 
 module "safer_mysql_db" {
   source  = "GoogleCloudPlatform/sql-db/google//modules/mysql"
-  version = "~> 28.0"
+  version = "~> 28.3"
 
   name                 = "csql-test"
   db_name              = local.db_name
@@ -304,7 +304,7 @@ module "safer_mysql_db" {
 
 module "cloud_sql_firewall_rule" {
   source  = "terraform-google-modules/network/google//modules/firewall-rules"
-  version = "~> 18.0"
+  version = "~> 18.3"
 
   project_id   = module.secure_harness.network_project_id[0]
   network_name = module.secure_harness.service_vpc[0].network.name
@@ -484,7 +484,7 @@ resource "google_cloud_scheduler_job" "job" {
 
 module "pubsub" {
   source  = "terraform-google-modules/pubsub/google"
-  version = "~> 8.6"
+  version = "~> 8.9"
 
   topic              = "tpc-cloud-function-sql"
   project_id         = module.secure_harness.serverless_project_ids[0]
@@ -509,7 +509,7 @@ resource "google_project_iam_member" "network_service_agent_editor" {
 
 module "secure_cloud_function" {
   source  = "GoogleCloudPlatform/cloud-functions/google//modules/secure-cloud-function"
-  version = "~> 0.6"
+  version = "~> 0.9"
 
   function_name             = "secure-cloud-function-cloud-sql"
   function_description      = "Read from Cloud SQL"

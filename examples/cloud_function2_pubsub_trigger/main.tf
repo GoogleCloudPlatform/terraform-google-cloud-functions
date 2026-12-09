@@ -29,7 +29,7 @@ resource "google_storage_bucket_object" "function-source" {
 
 module "pubsub" {
   source  = "terraform-google-modules/pubsub/google"
-  version = "~> 8.6"
+  version = "~> 8.9"
 
   topic      = "function2-topic"
   project_id = var.project_id
@@ -37,13 +37,14 @@ module "pubsub" {
 
 module "cloud_functions2" {
   source  = "GoogleCloudPlatform/cloud-functions/google"
-  version = "~> 0.7"
+  version = "~> 0.9"
 
   project_id    = var.project_id
   function_name = "function2-pubsub-trigger-py"
   location      = var.location
   runtime       = "python310"
   entrypoint    = "hello_http"
+
   storage_source = {
     bucket     = google_storage_bucket.bucket.name
     object     = google_storage_bucket_object.function-source.name

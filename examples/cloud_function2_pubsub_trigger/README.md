@@ -2,6 +2,19 @@
 
 This example illustrates how to use the `cloud-functions` module.
 
+## Requirements
+
+### APIs
+
+The following APIs need to be enabled in the project where this example will be deployed:
+
+- Compute Engine API - `compute.googleapis.com`
+- Cloud Functions API - `cloudfunctions.googleapis.com`
+- Cloud Pub/Sub API - `pubsub.googleapis.com`
+- Eventarc API - `eventarc.googleapis.com`
+- Cloud Run Admin API - `run.googleapis.com`
+- Cloud Build API - `cloudbuild.googleapis.com`
+
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Inputs
 

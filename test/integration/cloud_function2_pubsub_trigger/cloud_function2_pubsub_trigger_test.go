@@ -24,11 +24,28 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+var (
+	RetryableTransientErrors = map[string]string{
+		// Error code 409 for concurrent policy changes.
+		".*Error 409.*There were concurrent policy changes.*": "Concurrent policy changes.",
+
+		// API Rate limit exceeded errors can be retried.
+		".*rateLimitExceeded.*": "Rate limit exceeded.",
+
+		// Granting IAM Roles is eventually consistent.
+		".*Error 403.*Permission.*denied on resource.*": "Permission denied on resource.",
+
+		// Cloud Function permission error propagation for Service Usage
+		".*Error 403:.*Validation failed for trigger.*Caller does not have required permission.*": "Permission denied on resource.",
+
+		// Bucket creation race condition
+		".*Error 409: Could not create bucket gcf-v2-sources-.*": "Concurrent GCF v2 staging bucket creation race",
+	}
+)
+
 func TestGCF2PubSubTrigger(t *testing.T) {
 	pubsub_triggerT := tft.NewTFBlueprintTest(t,
-		tft.WithRetryableTerraformErrors(map[string]string{
-			".*Error 409: Could not create bucket gcf-v2-sources-.*": "Concurrent GCF v2 staging bucket creation race",
-		}, 5, 30*time.Second),
+		tft.WithRetryableTerraformErrors(RetryableTransientErrors, 5, 30*time.Second),
 	)
 
 	pubsub_triggerT.DefineVerify(func(assert *assert.Assertions) {

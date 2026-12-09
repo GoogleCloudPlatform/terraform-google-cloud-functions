@@ -25,8 +25,9 @@ resource "google_compute_subnetwork" "swp_subnetwork_proxy" {
 }
 
 module "swp_firewall_rule" {
-  source       = "terraform-google-modules/network/google//modules/firewall-rules"
-  version      = "~> 18.0"
+  source  = "terraform-google-modules/network/google//modules/firewall-rules"
+  version = "~> 18.3"
+
   project_id   = var.project_id
   network_name = var.network_id
 
