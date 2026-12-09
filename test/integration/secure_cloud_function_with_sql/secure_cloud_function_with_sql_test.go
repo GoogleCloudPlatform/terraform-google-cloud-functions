@@ -49,6 +49,9 @@ var (
 
 		// Google Storage Service Agent propagation issue.
 		".*Error 400.*Service account service-.*@gs-project-accounts.iam.gserviceaccount.com does not exist.*": "Google Storage Service Agent propagation issue",
+
+		// Concurrent Access Policy updates across CI runs can cause eTag mismatches.
+		".*Error 400.*does not match the eTag of the current version of the Access Policy.*": "Concurrent Access Policy eTag mismatch.",
 	}
 )
 

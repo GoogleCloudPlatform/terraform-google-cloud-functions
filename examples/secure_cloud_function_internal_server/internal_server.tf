@@ -58,7 +58,7 @@ resource "google_compute_instance" "internal_server" {
 
   boot_disk {
     initialize_params {
-      image = "debian-cloud/debian-11"
+      image = "debian-cloud/debian-12"
     }
   }
   tags                    = ["https-server", "allow-google-apis"]

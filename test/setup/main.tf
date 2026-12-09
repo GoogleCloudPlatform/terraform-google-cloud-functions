@@ -33,6 +33,7 @@ module "project" {
   folder_id               = google_folder.ci-iam-folder.id
   billing_account         = var.billing_account
   default_service_account = "keep"
+  auto_create_network     = true
   deletion_policy         = "DELETE"
 
   activate_apis = [
@@ -56,4 +57,28 @@ module "project" {
     "sqladmin.googleapis.com",
     "servicenetworking.googleapis.com"
   ]
+}
+
+resource "google_project_service_identity" "eventarc_sa" {
+  provider   = google-beta
+  project    = module.project.project_id
+  service    = "eventarc.googleapis.com"
+  depends_on = [module.project]
+}
+
+resource "time_sleep" "wait_after_eventarc_sa_creation" {
+  create_duration = "60s"
+  depends_on      = [google_project_service_identity.eventarc_sa]
+}
+
+resource "google_project_iam_member" "eventarc_service_agent" {
+  project    = module.project.project_id
+  role       = "roles/eventarc.serviceAgent"
+  member     = "serviceAccount:${google_project_service_identity.eventarc_sa.email}"
+  depends_on = [time_sleep.wait_after_eventarc_sa_creation]
+}
+
+resource "time_sleep" "wait_for_eventarc_sa" {
+  create_duration = "60s"
+  depends_on      = [google_project_iam_member.eventarc_service_agent]
 }

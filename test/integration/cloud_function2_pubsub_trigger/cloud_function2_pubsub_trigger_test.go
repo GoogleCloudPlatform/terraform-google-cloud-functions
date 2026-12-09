@@ -17,6 +17,7 @@ package cloud_function2_pubsub_trigger
 import (
 	"fmt"
 	"testing"
+	"time"
 
 	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/gcloud"
 	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/tft"
@@ -24,7 +25,11 @@ import (
 )
 
 func TestGCF2PubSubTrigger(t *testing.T) {
-	pubsub_triggerT := tft.NewTFBlueprintTest(t)
+	pubsub_triggerT := tft.NewTFBlueprintTest(t,
+		tft.WithRetryableTerraformErrors(map[string]string{
+			".*Error 409: Could not create bucket gcf-v2-sources-.*": "Concurrent GCF v2 staging bucket creation race",
+		}, 5, 30*time.Second),
+	)
 
 	pubsub_triggerT.DefineVerify(func(assert *assert.Assertions) {
 		// Removing DefaultVerify because Cloud Function API is changing the build_config/source/storage_source/generation and this modification is breaking the build validation.
