@@ -8,6 +8,13 @@ and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This changelog is generated automatically based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
+## [0.10.1](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/compare/v0.10.0...v0.10.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* add missing IAM role prefixes, google-beta lower bounds, and bump compress ([#262](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/issues/262)) ([8b7120c](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/commit/8b7120ce4c7e632371a7db4e8347ea7e9d4230cd))
+
 ## [0.10.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-functions/compare/v0.9.0...v0.10.0) (2026-12-09)
 
 
