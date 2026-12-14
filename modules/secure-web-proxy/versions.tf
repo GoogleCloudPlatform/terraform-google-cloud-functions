@@ -25,7 +25,7 @@ terraform {
 
     google-beta = {
       source  = "hashicorp/google-beta"
-      version = "< 9"
+      version = ">= 5.12, < 9"
     }
 
     null = {
