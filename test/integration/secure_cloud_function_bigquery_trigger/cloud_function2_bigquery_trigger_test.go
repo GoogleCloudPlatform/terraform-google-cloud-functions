@@ -56,6 +56,9 @@ var (
 
 		// Transient Network Services backend error while creating Secure Web Proxy Gateway.
 		".*Error waiting to create Gateway.*Error code 13.*": "Transient Secure Web Proxy Gateway creation internal error.",
+
+		// Transient Cloud Build WorkerPool peered_network validation internal error (peering propagation).
+		".*Error creating WorkerPool.*error code \"13\".*error validating peered_network config.*": "Transient WorkerPool peered_network validation error.",
 	}
 )
 
