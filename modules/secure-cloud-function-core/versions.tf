@@ -24,7 +24,7 @@ terraform {
     }
     google-beta = {
       source  = "hashicorp/google-beta"
-      version = "< 9"
+      version = ">= 4.74, < 9"
     }
   }
   provider_meta "google" {
