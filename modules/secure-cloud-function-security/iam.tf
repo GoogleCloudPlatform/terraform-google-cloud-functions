@@ -31,7 +31,7 @@ resource "google_project_iam_member" "group_serverless_security_administrator_vi
 }
 
 resource "google_project_iam_member" "group_cloud_function_developer_run_developer" {
-  for_each = var.groups.group_cloud_function_developer == null ? [] : toset(["roles/cloudfunctions.developer", "roles/artifactregistry.writer", "cloudkms.cryptoKeyEncrypter"])
+  for_each = var.groups.group_cloud_function_developer == null ? [] : toset(["roles/cloudfunctions.developer", "roles/artifactregistry.writer", "roles/cloudkms.cryptoKeyEncrypter"])
 
   project = var.kms_project_id
   role    = each.value
@@ -39,7 +39,7 @@ resource "google_project_iam_member" "group_cloud_function_developer_run_develop
 }
 
 resource "google_project_iam_member" "group_cloud_function_user_run_invoker" {
-  for_each = var.groups.group_cloud_function_user == null ? [] : toset(["cloudfunctions.invoker", "run.invoker"])
+  for_each = var.groups.group_cloud_function_user == null ? [] : toset(["roles/cloudfunctions.invoker", "roles/run.invoker"])
 
   project = var.serverless_project_id
   role    = each.value
