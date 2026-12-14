@@ -1,6 +1,6 @@
-# Simple Example
+# Pub/Sub Trigger Example
 
-This example illustrates how to use the `cloud-functions` module.
+This example illustrates how to use the `cloud-functions` module with an [Eventarc](https://docs.cloud.google.com/eventarc/docs) Pub/Sub trigger.
 
 ## Requirements
 
