@@ -31,7 +31,7 @@ module "cloud_functions2" {
   # Required variables
   function_name      = "<FUNCTION_NAME>"
   project_id         = "<PROJECT_ID>"
-  location  = "<LOCATION>"
+  location           = "<LOCATION>"
   runtime            = "<RUNTIME>"
   entrypoint         = "<ENTRYPOINT>"
   storage_source = {
